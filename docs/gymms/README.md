@@ -18,5 +18,6 @@ These files are the authoritative GymMS project specification. Other files in do
 | [Acceptance tests](TEST_CASES.md) | Required verification scenarios |
 | [Decisions](DECISIONS.md) | Confirmed decisions, defaults and open policies |
 | [Template migration](TEMPLATE_MIGRATION.md) | Existing Kite code and retirement plan |
+| [GitHub workflow](GITHUB_WORKFLOW.md) | Mandatory issue lifecycle, Project status, delivery gates and reconciliation |
 
 Update the owning document when a rule changes; cross-reference rather than duplicating rules. Confirmed user requirements outrank proposed defaults. No document implies a feature is implemented. Keep the roadmap status based on actual code and tests.

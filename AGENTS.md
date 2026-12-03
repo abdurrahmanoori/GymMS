@@ -18,6 +18,9 @@ Flutter/Dart, existing kite_ui design package, Riverpod, GoRouter, SQLite/Drift 
 ## Development workflow
 Read [development plan](docs/gymms/DEVELOPMENT_PLAN.md), [coding standards](docs/gymms/CODING_STANDARDS.md) and [tests](docs/gymms/TEST_CASES.md). Inspect current status and existing edits first. Implement small vertical slices, add tests for changed invariants, keep docs synchronized. Never reset or overwrite unrelated user work, commit or push without request. No blanket dependency upgrades. No fake implementation or test claims.
 
+## Mandatory GitHub tracking
+Read [GITHUB_WORKFLOW.md](docs/gymms/GITHUB_WORKFLOW.md) before any meaningful implementation task. GitHub Issues and [Project #14](https://github.com/users/abdurrahmanoori/projects/14) are the authoritative implementation tracker, not Markdown checkboxes. Search/reuse or create the matching issue, add it to the project if missing, and mark In Progress when starting. Update the issue with actual implementation and test evidence; use In Review for locally verified but undelivered work. Once verified on main, close as completed, set Done, and verify both remotely. Check parent acceptance criteria before closing an epic. Routine tracker updates for GymMS are authorized; no commit/push/merge without explicit request. Use the GitHub connector for issue operations and authenticated gh CLI for Project status and sub-issue relationships. If access fails, report exactly what needs updating. Never silently skip tracking or mark unverified work complete.
+
 ## Commands
 Flutter 3.50.1 / Dart 3.14.0, as pinned in .fvmrc and CI.
 - flutter pub get
