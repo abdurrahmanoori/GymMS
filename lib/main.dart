@@ -27,7 +27,7 @@ Future<void> _start() async {
     preferences = await PreferencesStore.load();
     if (config.isProduction) {
       final initialUri = kIsWeb ? Uri.base : await AppLinks().getInitialLink();
-      final storageKey = 'kite.auth.${Uri.parse(config.url).host}';
+      final storageKey = 'gymms.auth.${Uri.parse(config.url).host}';
       final supabase = await Supabase.initialize(
         url: config.url,
         publishableKey: config.publicKey,
@@ -57,7 +57,7 @@ Future<void> _start() async {
           if (repository != null)
             authRepositoryProvider.overrideWithValue(repository),
         ],
-        child: const KiteApp(),
+        child: const GymMSApp(),
       ),
     );
   } on Object {
@@ -74,7 +74,7 @@ Future<void> _start() async {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Kite could not start. Check your connection and app configuration.',
+                    'GymMS could not start. Check your connection and app configuration.',
                   ),
                   SizedBox(height: 16),
                   FilledButton(onPressed: _start, child: Text('Try again')),

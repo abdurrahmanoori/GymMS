@@ -10,7 +10,7 @@ class LEs extends L {
   LEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appName => 'Kite';
+  String get appName => 'GymMS';
 
   @override
   String get navOverview => 'Resumen';

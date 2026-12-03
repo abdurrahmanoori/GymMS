@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_models.dart';
-import 'package:kite/core/data/authorized_data_provider.dart';
-import 'package:kite/core/data/data_provider.dart';
-import 'package:kite/core/data/mock_data_provider.dart';
-import 'package:kite/core/router/auth_redirect.dart';
-import 'package:kite/core/router/routes.dart';
+import 'package:gymms/core/auth/auth_models.dart';
+import 'package:gymms/core/data/authorized_data_provider.dart';
+import 'package:gymms/core/data/data_provider.dart';
+import 'package:gymms/core/data/mock_data_provider.dart';
+import 'package:gymms/core/router/auth_redirect.dart';
+import 'package:gymms/core/router/routes.dart';
 
 void main() {
   SessionUser user(UserRole role) =>

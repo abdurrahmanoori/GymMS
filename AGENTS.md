@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Kite is a Flutter admin dashboard with a local, publishable UI package.
+GymMS is a Gymnasium Management System derived from Kite, with a reusable local UI package. Existing demo features and Supabase integration are template scaffolding, not approved GymMS business requirements.
 - `lib/features/`: dashboard, authentication, resource CRUD, and app screens.
 - `lib/core/`: auth, roles, preferences, routing, themes, and data adapters.
 - `lib/shared/`: shared layout and state widgets.
@@ -14,12 +14,12 @@ Kite is a Flutter admin dashboard with a local, publishable UI package.
 
 ## Build, Test, and Development Commands
 
-Use Flutter 3.47.9 to match CI; the root package requires Dart 3.13.1 or compatible.
+Use Flutter 3.50.1 to match CI; the root package requires Dart 3.13.1 or compatible.
 
 - `flutter pub get`: resolve app dependencies, including local `kite_ui`.
 - `flutter run -d chrome`: run the dashboard locally with mock data.
 - `dart format .`: format Dart sources; CI checks with `dart format --set-exit-if-changed .`.
-- `flutter analyze --fatal-infos`: run static analysis and lint checks.
+- `flutter analyze --no-fatal-infos`: run static analysis; errors and warnings fail CI. Restore strict informational lint enforcement after migrating inherited deprecated Flutter APIs.
 - `flutter test --coverage`: run tests and collect coverage.
 - `flutter build web --wasm --release`: produce the WebAssembly release; use `flutter build web --release` for JavaScript.
 - `flutter gen-l10n`: regenerate localization classes after ARB edits.

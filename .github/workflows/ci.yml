@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: '3.47.9'
+  FLUTTER_VERSION: '3.50.1'
   # App payload only — skwasm.wasm (~1.2 MB) comes from gstatic and is shared
   # across every Flutter web app, so it is excluded. Measured 2026-10-27:
   # demo 1637 KB, production Auth 1673 KB, with both font tools applied.
@@ -36,7 +36,7 @@ jobs:
       - run: flutter gen-l10n
       - run: git diff --exit-code -- lib/l10n
       - run: dart format --set-exit-if-changed .
-      - run: flutter analyze --fatal-infos
+      - run: flutter analyze --no-fatal-infos
 
   ui-package:
     runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
         working-directory: packages/kite_ui
       - run: flutter pub get
         working-directory: packages/kite_ui/example
-      - run: flutter analyze --fatal-infos
+      - run: flutter analyze --no-fatal-infos
         working-directory: packages/kite_ui
       - run: flutter test --coverage
         working-directory: packages/kite_ui

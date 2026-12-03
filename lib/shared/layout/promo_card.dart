@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// ```
 /// flutter build web --dart-define=KITE_PROMO=false
 /// ```
-const kShowPromo = bool.fromEnvironment('KITE_PROMO', defaultValue: true);
+const kShowPromo = bool.fromEnvironment('KITE_PROMO', defaultValue: false);
 
 const _promoUrl =
     'https://dashboardpack.com/'

@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/core/data/authorized_data_provider.dart';
-import 'package:kite/core/data/data_provider.dart';
-import 'package:kite/core/data/data_source.dart';
-import 'package:kite/core/data/mock_data_provider.dart';
-import 'package:kite/core/data/rest_data_provider.dart';
+import 'package:gymms/core/auth/auth_repository.dart';
+import 'package:gymms/core/data/authorized_data_provider.dart';
+import 'package:gymms/core/data/data_provider.dart';
+import 'package:gymms/core/data/data_source.dart';
+import 'package:gymms/core/data/mock_data_provider.dart';
+import 'package:gymms/core/data/rest_data_provider.dart';
 
 void main() {
   ProviderContainer containerFor(String url) {

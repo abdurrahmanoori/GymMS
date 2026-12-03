@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_config.dart';
+import 'package:gymms/core/auth/auth_config.dart';
 
 void main() {
   const valid = AuthConfig(
@@ -76,7 +76,7 @@ void main() {
       const AuthConfig(
         url: 'http://127.0.0.1:54321',
         publicKey: 'sb_publishable_test',
-        redirectUrl: 'kite://login/auth/callback',
+        redirectUrl: 'gymms://login/auth/callback',
       ).validate,
       returnsNormally,
     );

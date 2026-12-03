@@ -103,7 +103,7 @@ class _SidebarBody extends StatelessWidget {
             children: [
               Icon(Icons.change_history, size: 20, color: c.primary),
               const SizedBox(width: KiteSpace.sm),
-              Text('Kite', style: t.h4),
+              Text('GymMS', style: t.h4),
             ],
           ),
         ),
@@ -264,7 +264,7 @@ class _TopBar extends ConsumerWidget {
             (n.path != '/' && location.startsWith('${n.path}/')))
           n,
     ]..sort((a, b) => b.path.length.compareTo(a.path.length));
-    final title = matches.isEmpty ? 'Kite' : matches.first.labelOf(l);
+    final title = matches.isEmpty ? 'GymMS' : matches.first.labelOf(l);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final wide = KiteBreak.isDesktop(context);
 

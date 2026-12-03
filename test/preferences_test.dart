@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/l10n/locale_controller.dart';
-import 'package:kite/core/preferences/preferences_store.dart';
-import 'package:kite/core/theme/app_theme.dart';
+import 'package:gymms/core/l10n/locale_controller.dart';
+import 'package:gymms/core/preferences/preferences_store.dart';
+import 'package:gymms/core/theme/app_theme.dart';
 
 void main() {
   test(

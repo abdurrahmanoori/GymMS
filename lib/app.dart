@@ -7,15 +7,15 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
-class KiteApp extends ConsumerWidget {
-  const KiteApp({super.key});
+class GymMSApp extends ConsumerWidget {
+  const GymMSApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeProvider);
     final locale = ref.watch(localeProvider);
     return ShadApp.router(
-      title: 'Kite',
+      title: 'GymMS',
       themeMode: theme.mode,
       theme: theme.data(Brightness.light),
       darkTheme: theme.data(Brightness.dark),

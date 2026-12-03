@@ -17,7 +17,7 @@ const _demoEmail = 'admin@kite.dev';
 const _demoPassword = 'password';
 const _publicPreviewUrl = String.fromEnvironment(
   'KITE_PREVIEW_URL',
-  defaultValue: 'https://demo.dashboardpack.com/kite/',
+  defaultValue: '',
 );
 
 String authFailureMessage(L l, AuthFailure failure) => switch (failure.code) {

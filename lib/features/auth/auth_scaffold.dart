@@ -39,7 +39,7 @@ class AuthScaffold extends StatelessWidget {
                   children: [
                     Icon(Icons.change_history, size: 22, color: c.primary),
                     const SizedBox(width: KiteSpace.sm),
-                    Text('Kite', style: t.h4),
+                    Text('GymMS', style: t.h4),
                   ],
                 ),
                 const SizedBox(height: KiteSpace.xxl),

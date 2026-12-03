@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/features/auth/auth_screens.dart';
+import 'package:gymms/core/auth/auth_repository.dart';
+import 'package:gymms/features/auth/auth_screens.dart';
 import 'package:kite_ui/kite_ui.dart';
-import 'package:url_launcher/link.dart';
 
 import 'accessibility_test.dart' show pumpScreen;
 
@@ -31,24 +30,21 @@ void main() {
     expect(repo.currentUser?.email, 'admin@kite.dev');
   });
 
-  testWidgets('production login stays blank and offers a separate preview', (
-    tester,
-  ) async {
-    final repo = _ProductionAuth();
-    addTearDown(repo.dispose);
-    await pumpScreen(tester, const SignInScreen(), repository: repo);
-    for (final field in tester.widgetList<EditableText>(
-      find.byType(EditableText),
-    )) {
-      expect(field.controller.text, isEmpty);
-    }
-    expect(find.text('you@example.com'), findsOneWidget);
-    expect(find.text('Demo account'), findsNothing);
-    expect(find.text('Try the public demo'), findsOneWidget);
-    expect(
-      tester.widget<Link>(find.byType(Link)).uri.toString(),
-      'https://demo.dashboardpack.com/kite/',
-    );
-    expect(repo.currentUser, isNull);
-  });
+  testWidgets(
+    'production login stays blank without an external preview by default',
+    (tester) async {
+      final repo = _ProductionAuth();
+      addTearDown(repo.dispose);
+      await pumpScreen(tester, const SignInScreen(), repository: repo);
+      for (final field in tester.widgetList<EditableText>(
+        find.byType(EditableText),
+      )) {
+        expect(field.controller.text, isEmpty);
+      }
+      expect(find.text('you@example.com'), findsOneWidget);
+      expect(find.text('Demo account'), findsNothing);
+      expect(find.text('Try the public demo'), findsNothing);
+      expect(repo.currentUser, isNull);
+    },
+  );
 }

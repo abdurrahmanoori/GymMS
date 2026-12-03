@@ -89,7 +89,7 @@ class AuthConfig {
         redirect.hasFragment ||
         !redirect.path.endsWith('/auth/callback') ||
         !(_isHttp(redirect) ||
-            (redirect.scheme == 'kite' && redirect.host == 'login'))) {
+            (redirect.scheme == 'gymms' && redirect.host == 'login'))) {
       throw StateError(
         'Configure KITE_AUTH_REDIRECT_URL with an allowed /auth/callback URL.',
       );

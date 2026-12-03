@@ -3,10 +3,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/core/theme/app_theme.dart';
-import 'package:kite/features/auth/auth_screens.dart';
-import 'package:kite/l10n/app_localizations.dart';
+import 'package:gymms/core/auth/auth_repository.dart';
+import 'package:gymms/core/theme/app_theme.dart';
+import 'package:gymms/features/auth/auth_screens.dart';
+import 'package:gymms/l10n/app_localizations.dart';
 import 'package:kite_ui/kite_ui.dart';
 import 'package:kite_ui/shadcn.dart';
 

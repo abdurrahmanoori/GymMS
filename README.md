@@ -1,3 +1,30 @@
+# GymMS
+
+Gymnasium Management System, built with Flutter using the Kite admin dashboard as its starting point.
+
+## Local development
+
+Use Flutter 3.50.1 (Dart 3.14.0), aligned with `.fvmrc` and CI.
+
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome
+```
+
+CI currently allows informational analyzer diagnostics because the inherited Flutter Material/Cupertino imports are deprecated on the selected SDK. Warnings and errors still fail the build; restore strict info checks after migration.
+
+The Dart application package is `gymms`. Android and Apple application identifiers are `com.abdurrahmanoori.gymms`; review these before signing or publishing. The native authentication callback is `gymms://login/auth/callback`.
+
+The inherited dashboard, sample records, mock authentication, and Supabase adapter are development scaffolding only. Do not deploy with mock authentication or treat the sample business workflows as GymMS requirements. The production backend and permission model must be implemented separately. The local `kite_ui` package remains reusable and unchanged; the original MIT license remains in `LICENSE`.
+
+Git remotes: `origin` is GymMS, `upstream` is ColorlibHQ's Kite project. Fetch upstream updates selectively rather than merging them automatically.
+
+---
+
+The following is the original Kite documentation, retained for reference. Template-specific branding, SDK versions, demo links, and deployment instructions below are not GymMS production configuration.
+
 <!--
   README ORDER IS DELIBERATE: preview links, product description, packages,
   animated demo, then onboarding and reference material.

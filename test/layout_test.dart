@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/features/apps/calendar_screen.dart';
+import 'package:gymms/features/apps/calendar_screen.dart';
 
 import 'accessibility_test.dart' show pumpScreen;
 

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/router/auth_redirect.dart';
-import 'package:kite/core/router/routes.dart';
+import 'package:gymms/core/router/auth_redirect.dart';
+import 'package:gymms/core/router/routes.dart';
 
 void main() {
   test('sign-in preserves the full bookmarked destination', () {

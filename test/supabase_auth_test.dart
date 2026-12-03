@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gymms/core/auth/auth_models.dart';
+import 'package:gymms/core/auth/supabase_auth_repository.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kite/core/auth/auth_models.dart';
-import 'package:kite/core/auth/supabase_auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
