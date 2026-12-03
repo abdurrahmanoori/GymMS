@@ -1,40 +1,32 @@
-# Repository Guidelines
+# GymMS agent instructions
 
-## Project Structure & Module Organization
+## Source of truth
+GymMS is a fully offline, single-device futsal court management product for Android and Windows, derived from Kite. Read [docs/gymms/README.md](docs/gymms/README.md) before changing code, then the relevant specification. Confirmed requirements in REQUIREMENTS and BUSINESS_RULES are binding; DECISIONS distinguishes approved rules, engineering defaults and unresolved policies. Do not treat inherited Kite docs, mock records, role policies or REST/Supabase code as GymMS requirements. Update the owning Markdown file when business or technical decisions change.
 
-GymMS is a Gymnasium Management System derived from Kite, with a reusable local UI package. Existing demo features and Supabase integration are template scaffolding, not approved GymMS business requirements.
-- `lib/features/`: dashboard, authentication, resource CRUD, and app screens.
-- `lib/core/`: auth, roles, preferences, routing, themes, and data adapters.
-- `lib/shared/`: shared layout and state widgets.
-- `packages/kite_ui/lib/`: reusable widgets, charts, tables, and design tokens; `example/` contains its standalone demo.
-- `lib/l10n/`: ARB translation sources and generated localization classes.
-- `test/`: auth, roles, persistence, accessibility, data, and formatting tests; `packages/kite_ui/test/` covers responsive widgets.
-- `docs/src/`: documentation sources; `docs/site/` is generated. Documentation images live in `docs/`, including `docs/screenshots/`.
-- `tools/` and `scripts/`: documentation, bundle measurement, fonts, and promotional asset tooling. Platform directories contain native runners.
+## Architecture
+Flutter/Dart, existing kite_ui design package, Riverpod, GoRouter, SQLite/Drift target. Feature-first organization; typed domain/application services and DAOs. UI never owns financial or booking rules. No backend, network auth, sync or server dependencies in production. Shared preferences only for UI settings. Direct shadcn_ui imports stay inside packages/kite_ui. Use existing native branding and SDK pin. Keep original MIT license and notices.
 
-## Build, Test, and Development Commands
+## Non-negotiable invariants
+- Every session exactly 90 minutes, no overnight, no overlapping occupied intervals on same court/date even across slot revisions.
+- Pricing by court, weekday, slot and validity; preserve historical charges. Money integer AFN minor units, never double.
+- Recurring contracts generate real bookings atomically; no-show consumes a session; no direct transfer. Contract child sessions never invoice independently.
+- Booking, invoice, payment and audit writes atomic; no hard delete of posted financial history. Authorization in application services, not just UI.
+- Local admin setup and password hashing required before real use; no production demo access or default credentials.
+- Store Gregorian local business dates separately from UTC instants; UI English/Dari/Pashto and Gregorian/Solar Hijri.
+- Preserve data through migrations and validated consistent backup/restore.
 
-Use Flutter 3.50.1 to match CI; the root package requires Dart 3.13.1 or compatible.
+## Development workflow
+Read [development plan](docs/gymms/DEVELOPMENT_PLAN.md), [coding standards](docs/gymms/CODING_STANDARDS.md) and [tests](docs/gymms/TEST_CASES.md). Inspect current status and existing edits first. Implement small vertical slices, add tests for changed invariants, keep docs synchronized. Never reset or overwrite unrelated user work, commit or push without request. No blanket dependency upgrades. No fake implementation or test claims.
 
-- `flutter pub get`: resolve app dependencies, including local `kite_ui`.
-- `flutter run -d chrome`: run the dashboard locally with mock data.
-- `dart format .`: format Dart sources; CI checks with `dart format --set-exit-if-changed .`.
-- `flutter analyze --no-fatal-infos`: run static analysis; errors and warnings fail CI. Restore strict informational lint enforcement after migrating inherited deprecated Flutter APIs.
-- `flutter test --coverage`: run tests and collect coverage.
-- `flutter build web --wasm --release`: produce the WebAssembly release; use `flutter build web --release` for JavaScript.
-- `flutter gen-l10n`: regenerate localization classes after ARB edits.
-- `python3 tools/build-docs.py`: rebuild documentation from HTML fragments.
+## Commands
+Flutter 3.50.1 / Dart 3.14.0, as pinned in .fvmrc and CI.
+- flutter pub get
+- dart format lib test
+- flutter analyze --no-fatal-infos (temporary inherited info allowance; errors/warnings still fail)
+- flutter test
+- flutter gen-l10n (after ARB changes)
+- flutter run -d windows
+- flutter run -d <android-device-id>
+- flutter build windows --release / flutter build apk --release
 
-## Coding Style & Architecture
-
-Use Dart formatter conventions: two-space indentation, `snake_case.dart` filenames, `UpperCamelCase` types, and `lowerCamelCase` members. Follow `analysis_options.yaml`: single quotes, explicit return types, trailing commas, const constructors, and strict typing.
-
-Keep direct `shadcn_ui` imports inside `packages/kite_ui/`; app code uses Kite widgets and `package:kite_ui/shadcn.dart`. CI enforces this boundary. Route backend access through `DataProvider`. Roles come from `kite_user_roles`; enforce permissions with RLS, never user metadata. Keep auth tokens out of display preferences.
-
-## Testing Guidelines
-
-Use `flutter_test`, name files `*_test.dart`, and describe observable behavior in test names. Add regression tests for changed provider, authentication, and formatting behavior. Run individual suites with `flutter test test/rest_provider_test.dart`. CI collects coverage but defines no minimum percentage.
-
-## Commit & Pull Request Guidelines
-
-Recent commits use short, imperative subjects such as “Extract kite_ui into a publishable package”; follow that style. Keep commits focused. PRs should explain the problem and resulting behavior, link relevant issues, and report validation. Include screenshots for UI changes. Ensure formatting, analysis, tests, and affected platform builds pass. Read `docs/DISTRIBUTION.md` before changing the deliberately ordered README.
+The legacy Kite preview is available only with explicit debug opt-in; see README. Do not use it with real data. See TEMPLATE_MIGRATION for retained cloud/demo code and retirement sequence.

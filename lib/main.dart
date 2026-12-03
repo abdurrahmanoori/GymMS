@@ -1,85 +1,53 @@
-import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_web_plugins/url_strategy.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
-import 'core/auth/auth_config.dart';
-import 'core/auth/auth_repository.dart';
-import 'core/auth/secure_session_storage.dart';
-import 'core/auth/supabase_auth_repository.dart';
 import 'core/preferences/preferences_store.dart';
+
+const _templatePreview = bool.fromEnvironment('GYMMS_TEMPLATE_PREVIEW');
+const _remoteConfigured =
+    String.fromEnvironment('KITE_API_URL') != '' ||
+    String.fromEnvironment('SUPABASE_URL') != '' ||
+    String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY') != '' ||
+    String.fromEnvironment('SUPABASE_ANON_KEY') != '' ||
+    String.fromEnvironment('KITE_AUTH_REDIRECT_URL') != '';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  usePathUrlStrategy();
-  await _start();
-}
 
-Future<void> _start() async {
-  PreferencesStore? preferences;
-  SupabaseAuthRepository? repository;
-  try {
-    const config = AuthConfig.environment;
-    config.validate();
-    preferences = await PreferencesStore.load();
-    if (config.isProduction) {
-      final initialUri = kIsWeb ? Uri.base : await AppLinks().getInitialLink();
-      final storageKey = 'gymms.auth.${Uri.parse(config.url).host}';
-      final supabase = await Supabase.initialize(
-        url: config.url,
-        publishableKey: config.publicKey,
-        authOptions: FlutterAuthClientOptions(
-          authFlowType: AuthFlowType.pkce,
-          pkceAsyncStorage: kIsWeb ? null : SecurePKCEStorage(storageKey),
-          localStorage: kIsWeb
-              ? SharedPreferencesLocalStorage(persistSessionKey: storageKey)
-              : SecureSessionStorage(storageKey),
-          detectSessionInUriPredicate: (uri) =>
-              uri.path.endsWith('/auth/callback'),
-        ),
-      );
-      repository = SupabaseAuthRepository(
-        supabase.client,
-        redirectUrl: config.redirectUrl,
-        projectUrl: config.url,
-        publicKey: config.publicKey,
-        initialRecovery: initialUri?.queryParameters['flow'] == 'recovery',
-      );
-      await repository.restore();
-    }
+  // Keep the inherited mock application isolated from the product entrypoint.
+  // Release builds must not grant demo administrator access.
+  if (kDebugMode && _templatePreview && !_remoteConfigured) {
+    final preferences = await PreferencesStore.load();
     runApp(
       ProviderScope(
-        overrides: [
-          preferencesStoreProvider.overrideWithValue(preferences),
-          if (repository != null)
-            authRepositoryProvider.overrideWithValue(repository),
-        ],
+        overrides: [preferencesStoreProvider.overrideWithValue(preferences)],
         child: const GymMSApp(),
       ),
     );
-  } on Object {
-    preferences?.dispose();
-    await repository?.dispose();
-    // Do not render exception details: auth callback URLs can contain tokens.
-    runApp(
-      const MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: Padding(
-              padding: EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'GymMS could not start. Check your connection and app configuration.',
-                  ),
-                  SizedBox(height: 16),
-                  FilledButton(onPressed: _start, child: Text('Try again')),
-                ],
-              ),
+    return;
+  }
+
+  runApp(const GymMSFoundationApp());
+}
+
+/// Temporary fail-closed entrypoint until local database and identity exist.
+class GymMSFoundationApp extends StatelessWidget {
+  const GymMSFoundationApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: 'GymMS',
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'GymMS is under development. Local database setup and '
+              'authentication are not available yet.',
+              textAlign: TextAlign.center,
             ),
           ),
         ),

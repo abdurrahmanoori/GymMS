@@ -1,6 +1,10 @@
 # GymMS
 
-Gymnasium Management System, built with Flutter using the Kite admin dashboard as its starting point.
+Gymnasium Management System: a standalone, offline-first futsal court booking and financial management application for Android and Windows, built with Flutter using the Kite admin dashboard as its UI starting point.
+
+## GymMS project specification
+
+Start with [GymMS documentation](docs/gymms/README.md) and [agent instructions](AGENTS.md). The product specification defines court schedules, variable pricing, recurring contracts, financial integrity, roles, localization, backup, and the development roadmap. The application is still in development; the existing Kite screens are not implemented GymMS workflows.
 
 ## Local development
 
@@ -8,16 +12,22 @@ Use Flutter 3.50.1 (Dart 3.14.0), aligned with `.fvmrc` and CI.
 
 ```powershell
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
-flutter run -d chrome
+flutter run -d windows
 ```
 
 CI currently allows informational analyzer diagnostics because the inherited Flutter Material/Cupertino imports are deprecated on the selected SDK. Warnings and errors still fail the build; restore strict info checks after migration.
 
-The Dart application package is `gymms`. Android and Apple application identifiers are `com.abdurrahmanoori.gymms`; review these before signing or publishing. The native authentication callback is `gymms://login/auth/callback`.
+The Dart application package is `gymms`. Android and Apple application identifiers are `com.abdurrahmanoori.gymms`; review these before signing or publishing. Existing cloud callback configuration is inherited and not used by the GymMS entrypoint.
 
-The inherited dashboard, sample records, mock authentication, and Supabase adapter are development scaffolding only. Do not deploy with mock authentication or treat the sample business workflows as GymMS requirements. The production backend and permission model must be implemented separately. The local `kite_ui` package remains reusable and unchanged; the original MIT license remains in `LICENSE`.
+The default entrypoint displays an incomplete-product screen until local database and authentication are implemented. The inherited dashboard is available for visual development only in debug mode:
+
+```powershell
+flutter run -d windows --dart-define=GYMMS_TEMPLATE_PREVIEW=true
+```
+
+Do not combine preview with cloud configuration or use real data. Release mode cannot enable this preview. Local SQLite/Drift and local roles replace the inherited mock authentication and remote adapters progressively. The local `kite_ui` package remains reusable; the original MIT license remains in `LICENSE`. See [template migration](docs/gymms/TEMPLATE_MIGRATION.md).
 
 Git remotes: `origin` is GymMS, `upstream` is ColorlibHQ's Kite project. Fetch upstream updates selectively rather than merging them automatically.
 
