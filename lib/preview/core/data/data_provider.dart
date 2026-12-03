@@ -57,14 +57,14 @@ class ListResult {
   static const empty = ListResult(rows: [], total: 0);
 }
 
-/// Implement this once against your backend and every screen works.
+/// Untyped data contract retained for the visual preview only.
 ///
 /// Deliberately untyped at the boundary. The template cannot know your models,
 /// and forcing a codegen step on someone evaluating a template is how you lose
 /// them in the first ten minutes. Decode into your own types above this line.
 ///
-/// Ships with [MockDataProvider]; REST and Supabase adapters follow the same
-/// five methods.
+/// The preview uses synthetic in-memory records. GymMS production services
+/// must use typed domain models and local persistence instead.
 abstract interface class DataProvider {
   Future<ListResult> getList(String resource, ListParams params);
   Future<JsonMap> getOne(String resource, String id);

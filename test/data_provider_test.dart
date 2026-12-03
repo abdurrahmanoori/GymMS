@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymms/core/data/data_provider.dart';
-import 'package:gymms/core/data/mock_data_provider.dart';
+import 'package:gymms/preview/core/data/data_provider.dart';
+import 'package:gymms/preview/core/data/mock_data_provider.dart';
 
 void main() {
   // Zero latency: these assert behaviour, not timing.

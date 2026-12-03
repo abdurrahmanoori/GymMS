@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymms/core/auth/auth_repository.dart';
-import 'package:gymms/core/theme/app_theme.dart';
-import 'package:gymms/features/auth/auth_screens.dart';
-import 'package:gymms/features/system/settings_screen.dart';
-import 'package:gymms/l10n/app_localizations.dart';
+import 'package:gymms/preview/core/auth/auth_repository.dart';
+import 'package:gymms/preview/core/theme/app_theme.dart';
+import 'package:gymms/preview/features/auth/auth_screens.dart';
+import 'package:gymms/preview/features/system/settings_screen.dart';
+import 'package:gymms/preview/l10n/app_localizations.dart';
 import 'package:kite_ui/kite_ui.dart';
 import 'package:kite_ui/shadcn.dart';
 

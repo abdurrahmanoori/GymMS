@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymms/core/auth/session.dart';
+import 'package:gymms/preview/core/auth/session.dart';
 
 void main() {
   late ProviderContainer container;

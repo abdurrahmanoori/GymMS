@@ -32,4 +32,4 @@ Flutter 3.50.1 / Dart 3.14.0, as pinned in .fvmrc and CI.
 - flutter run -d <android-device-id>
 - flutter build windows --release / flutter build apk --release
 
-The legacy Kite preview is available only with explicit debug opt-in; see README. Do not use it with real data. See TEMPLATE_MIGRATION for retained cloud/demo code and retirement sequence.
+The legacy Kite preview is available only in debug mode via `flutter run -d windows -t lib/preview/main.dart`. Production code must not import `lib/preview/`. Run `python tools/check-production-boundary.py` when changing entrypoints, dependencies or native manifests. Do not use the preview with real data. See TEMPLATE_MIGRATION for the migration boundary and remaining work.

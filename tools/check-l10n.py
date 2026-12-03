@@ -4,11 +4,11 @@ import json
 import re
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent / 'lib/l10n'
-base = json.loads((root / 'app_en.arb').read_text())
+root = Path(__file__).resolve().parent.parent / 'lib/preview/l10n'
+base = json.loads((root / 'app_en.arb').read_text(encoding='utf-8'))
 keys = {key for key in base if not key.startswith('@')}
 for path in sorted(root.glob('app_*.arb')):
-    messages = json.loads(path.read_text())
+    messages = json.loads(path.read_text(encoding='utf-8'))
     actual = {key for key in messages if not key.startswith('@')}
     if actual != keys:
         raise SystemExit(f'{path.name}: missing={keys-actual}, extra={actual-keys}')

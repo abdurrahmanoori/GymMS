@@ -42,6 +42,12 @@ class AuthScaffold extends StatelessWidget {
                     Text('GymMS', style: t.h4),
                   ],
                 ),
+                const SizedBox(height: KiteSpace.sm),
+                Text(
+                  'UI preview only - use sample data',
+                  style: t.muted,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: KiteSpace.xxl),
                 KiteCard(
                   child: Column(

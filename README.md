@@ -19,15 +19,15 @@ flutter run -d windows
 
 CI currently allows informational analyzer diagnostics because the inherited Flutter Material/Cupertino imports are deprecated on the selected SDK. Warnings and errors still fail the build; restore strict info checks after migration.
 
-The Dart application package is `gymms`. Android and Apple application identifiers are `com.abdurrahmanoori.gymms`; review these before signing or publishing. Existing cloud callback configuration is inherited and not used by the GymMS entrypoint.
+The Dart application package is `gymms`. Android and Apple application identifiers are `com.abdurrahmanoori.gymms`; review these before signing or publishing. Legacy cloud authentication callbacks have been retired.
 
 The default entrypoint displays an incomplete-product screen until local database and authentication are implemented. The inherited dashboard is available for visual development only in debug mode:
 
 ```powershell
-flutter run -d windows --dart-define=GYMMS_TEMPLATE_PREVIEW=true
+flutter run -d windows -t lib/preview/main.dart
 ```
 
-Do not combine preview with cloud configuration or use real data. Release mode cannot enable this preview. Local SQLite/Drift and local roles replace the inherited mock authentication and remote adapters progressively. The local `kite_ui` package remains reusable; the original MIT license remains in `LICENSE`. See [template migration](docs/gymms/TEMPLATE_MIGRATION.md).
+The preview uses synthetic in-memory data and settings only. It cannot run in profile/release mode, and the normal product entrypoint never imports it. The old GYMMS_TEMPLATE_PREVIEW flag is no longer needed. Supabase and REST adapters have been retired. Local SQLite/Drift and local roles are the next implementation phases. The local `kite_ui` package remains reusable; the original MIT license remains in `LICENSE`. See [template migration](docs/gymms/TEMPLATE_MIGRATION.md). Run `python tools/check-production-boundary.py` to verify the separation.
 
 Git remotes: `origin` is GymMS, `upstream` is ColorlibHQ's Kite project. Fetch upstream updates selectively rather than merging them automatically.
 

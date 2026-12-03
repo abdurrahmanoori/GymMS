@@ -68,6 +68,13 @@ class AppShell extends ConsumerWidget {
                   child: Column(
                     children: [
                       _TopBar(location: location, mobile: mobile),
+                      Padding(
+                        padding: const EdgeInsets.all(KiteSpace.sm),
+                        child: Text(
+                          'UI preview only - sample data',
+                          style: KiteText.of(context).muted,
+                        ),
+                      ),
                       Expanded(child: child),
                     ],
                   ),

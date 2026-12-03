@@ -5,13 +5,14 @@ Flutter/Dart native Android and Windows, one standalone SQLite database per gym.
 
 ## Structure
 - lib/main.dart: local bootstrap, database lifecycle, first-run setup and ProviderScope.
-- lib/app.dart: shell, router, theme, localization; reuse existing components selectively.
+- lib/app.dart: planned product shell, router, theme, localization; reuse existing components selectively.
 - lib/core/database/: Drift tables, connection, schema migrations, DAO coordination.
 - lib/core/auth/, core/security/: local authentication, permission checks, current actor.
-- lib/core/router/, core/theme/, core/l10n/, lib/l10n/: existing infrastructure adapted.
+- lib/core/router/, core/theme/, core/l10n/, lib/l10n/: planned product infrastructure, adapted from preview where appropriate.
 - lib/features/{courts,time_slots,pricing,customers,bookings,contracts,finance,expenses,reports,users,backup,settings,dashboard}/.
 - Complex features: domain (types/invariants), application (services/use cases), data (typed DAO/repository), presentation (pages/widgets/providers). Small features need only meaningful layers.
-- lib/shared/: reusable layout, input and empty/error states. packages/kite_ui/: shared visual controls, never business rules.
+- lib/shared/: planned reusable product layout, input and empty/error states. packages/kite_ui/: shared visual controls, never business rules.
+- lib/preview/: isolated legacy UI reference with a debug-only entrypoint, synthetic data and independent in-memory settings. Production must not import this namespace. Port useful code into the product namespace as features are implemented; never import demo business logic.
 - test/: pure domain and real in-memory SQLite tests, widget tests; integration_test/: native workflows.
 
 ## Dependency direction

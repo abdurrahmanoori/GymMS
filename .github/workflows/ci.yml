@@ -27,7 +27,8 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: python3 tools/check-l10n.py
       - run: flutter gen-l10n
-      - run: git diff --exit-code -- lib/l10n
+      - run: git diff --exit-code -- lib/preview/l10n
+      - run: python3 tools/check-production-boundary.py
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage

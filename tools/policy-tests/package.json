@@ -1,7 +1,0 @@
-{
-  "name": "kite-policy-tests",
-  "private": true,
-  "type": "module",
-  "scripts": { "test": "node roles.test.mjs" },
-  "devDependencies": { "@electric-sql/pglite": "0.5.16" }
-}
